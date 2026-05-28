@@ -366,6 +366,7 @@ export default function XrayPage() {
                               onTestAll={testAllOutbounds}
                               onShowWarp={() => setWarpOpen(true)}
                               onShowNord={() => setNordOpen(true)}
+                              onRefreshXray={fetchAll}
                             />
                           ),
                         },

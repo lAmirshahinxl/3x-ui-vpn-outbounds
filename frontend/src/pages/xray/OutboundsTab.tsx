@@ -36,6 +36,7 @@ import type { ColumnsType } from 'antd/es/table';
 import { SizeFormatter } from '@/utils';
 import { OutboundProtocols as Protocols } from '@/schemas/primitives';
 import OutboundFormModal from './OutboundFormModal';
+import VpnOutboundPanel from './VpnOutboundPanel';
 import type { XraySettingsValue, SetTemplate, OutboundTestState, OutboundTrafficRow } from '@/hooks/useXraySetting';
 import './OutboundsTab.css';
 
@@ -52,6 +53,7 @@ interface OutboundsTabProps {
   onTestAll: (mode: string) => void;
   onShowWarp: () => void;
   onShowNord: () => void;
+  onRefreshXray?: () => void;
 }
 
 interface OutboundRow {
@@ -113,13 +115,14 @@ export default function OutboundsTab({
   outboundsTraffic,
   outboundTestStates,
   testingAll,
-  inboundTags: _inboundTags,
+  inboundTags,
   isMobile,
   onResetTraffic,
   onTest,
   onTestAll,
   onShowWarp,
   onShowNord,
+  onRefreshXray,
 }: OutboundsTabProps) {
   const { t } = useTranslation();
   const [modal, modalContextHolder] = Modal.useModal();
@@ -382,6 +385,7 @@ export default function OutboundsTab({
     <>
       {modalContextHolder}
       <Space orientation="vertical" size="middle" style={{ width: '100%' }}>
+        <VpnOutboundPanel inboundTags={inboundTags} onRefreshXray={onRefreshXray || (() => {})} />
         <Row gutter={[12, 12]} align="middle" justify="space-between">
           <Col xs={24} sm={12}>
             <Space size="small" wrap>

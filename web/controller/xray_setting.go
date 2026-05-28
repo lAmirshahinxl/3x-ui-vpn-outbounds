@@ -40,6 +40,8 @@ func (a *XraySettingController) initRouter(g *gin.RouterGroup) {
 	g.POST("/update", a.updateSetting)
 	g.POST("/resetOutboundsTraffic", a.resetOutboundsTraffic)
 	g.POST("/testOutbound", a.testOutbound)
+
+	_ = NewVpnOutboundController(g)
 }
 
 // getXraySetting retrieves the Xray configuration template, inbound tags, and outbound test URL.

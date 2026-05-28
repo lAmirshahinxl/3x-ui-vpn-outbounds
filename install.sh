@@ -1061,6 +1061,16 @@ install_x-ui() {
     fi
     chmod +x x-ui bin/xray-linux-$(arch)
 
+    # VPN outbound helpers (OpenVPN + microsocks SOCKS bridge)
+    if [[ -f x-ui-socks@.service ]]; then
+        cp -f x-ui-socks@.service ${xui_service}/ > /dev/null 2>&1
+    fi
+    if [[ -f x-ui-socks-start.sh ]]; then
+        install -m 755 x-ui-socks-start.sh /usr/local/bin/x-ui-socks-start.sh
+    fi
+    mkdir -p /etc/x-ui/vpn-profiles
+    chmod 700 /etc/x-ui/vpn-profiles 2>/dev/null || true
+
     # Update x-ui cli and se set permission
     mv -f /usr/bin/x-ui-temp /usr/bin/x-ui
     chmod +x /usr/bin/x-ui

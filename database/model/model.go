@@ -531,6 +531,27 @@ type InboundFallback struct {
 
 func (InboundFallback) TableName() string { return "inbound_fallbacks" }
 
+// VpnOutboundProfile tracks panel-managed WireGuard / OpenVPN egress profiles.
+type VpnOutboundProfile struct {
+	Id         int    `json:"id" gorm:"primaryKey;autoIncrement"`
+	Tag        string `json:"tag" gorm:"uniqueIndex;not null"`
+	Type       string `json:"type" gorm:"not null"` // wireguard | openvpn
+	Enabled    bool   `json:"enabled" gorm:"default:true"`
+	ConfigPath string `json:"configPath" gorm:"column:config_path"`
+	SocksPort  int    `json:"socksPort" gorm:"column:socks_port;default:0"`
+	TunName    string `json:"tunName" gorm:"column:tun_name"`
+	MetaJSON   string `json:"metaJson" gorm:"column:meta_json;type:text"`
+	CreatedAt  int64  `json:"createdAt" gorm:"autoCreateTime:milli"`
+	UpdatedAt  int64  `json:"updatedAt" gorm:"autoUpdateTime:milli"`
+}
+
+func (VpnOutboundProfile) TableName() string { return "vpn_outbound_profiles" }
+
+const (
+	VpnTypeWireguard = "wireguard"
+	VpnTypeOpenVPN   = "openvpn"
+)
+
 func (c *Client) ToRecord() *ClientRecord {
 	rec := &ClientRecord{
 		Email:      c.Email,

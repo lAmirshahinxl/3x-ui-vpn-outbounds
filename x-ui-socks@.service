@@ -1,0 +1,15 @@
+[Unit]
+Description=x-ui SOCKS proxy for OpenVPN profile %i
+After=network-online.target openvpn-client@xui-%i.service
+PartOf=openvpn-client@xui-%i.service
+BindsTo=openvpn-client@xui-%i.service
+
+[Service]
+Type=simple
+EnvironmentFile=-/etc/x-ui/vpn-profiles/%i.socks.env
+ExecStart=/usr/local/bin/x-ui-socks-start.sh
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
